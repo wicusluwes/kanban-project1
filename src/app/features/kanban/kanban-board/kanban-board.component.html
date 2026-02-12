@@ -1,0 +1,34 @@
+<section class="kanban">
+	<div class="kanban-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+		<h2 style="margin:0">Project Board</h2>
+		<div class="kanban-links" style="display:flex;gap:8px;align-items:center">
+			<a routerLink="/role-players" class="btn-link">Role Players</a>
+			<a routerLink="/projects" class="btn-link">Projects</a>
+			<a routerLink="/deliverables" class="btn-link">Deliverables</a>
+		</div>
+	</div>
+	<div class="columns" style="display:flex; gap:1rem; align-items:flex-start;">
+		<div class="column" *ngFor="let p of phases" style="flex:1; background:#f5f5f5; padding:0.5rem; border-radius:4px;">
+			<h3>{{ p }}</h3>
+			<div *ngFor="let d of itemsFor(p)" style="background:white; padding:0.5rem; margin-bottom:0.5rem; border-radius:3px; box-shadow:0 1px 2px rgba(0,0,0,0.06);">
+				<div><strong>{{ d.title }}</strong></div>
+				<div style="font-size:0.9rem; color:#444">{{ d.description }}</div>
+				<div style="margin-top:0.4rem; display:flex; gap:0.5rem; align-items:center">
+					<label style="font-size:0.85rem">Role:</label>
+					<select [ngModel]="d.assignedToRolePlayerId" (ngModelChange)="assignRolePlayer(d.id, $event)" style="flex:1;">
+						<option [ngValue]="undefined">Unassigned</option>
+						<option *ngFor="let rp of rolePlayers" [ngValue]="rp.id">{{ rp.name }}</option>
+					</select>
+				</div>
+				<div style="margin-top:0.4rem; display:flex; gap:0.5rem; align-items:center">
+					<label style="font-size:0.85rem">Move to</label>
+					<select [ngModel]="d.phase" (ngModelChange)="move(d.id, $event)" style="flex:1;">
+						<option *ngFor="let q of phases" [ngValue]="q">{{ q }}</option>
+					</select>
+				</div>
+			</div>
+		</div>
+	</div>
+	<br>
+	<div style="text-align: right;"> <button>Convert to Shared Information</button></div>
+</section>

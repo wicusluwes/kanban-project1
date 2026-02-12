@@ -1,0 +1,42 @@
+<section>
+	<h2>Role Players</h2>
+
+	<form (ngSubmit)="add()">
+		<div>
+			<label>Name</label>
+			<input [(ngModel)]="newName" name="name" required />
+		</div>
+		<div>
+			<label>Role</label>
+			<input [(ngModel)]="newRole" name="role" />
+		</div>
+		<button type="button" (click)="add()">Add Role Player</button>
+	</form>
+
+	<ul>
+		<li *ngFor="let rp of rolePlayers" [ngClass]="{ editing: editingId === rp.id }">
+			<div *ngIf="editingId !== rp.id" class="view-mode">
+				<strong>{{ rp.name }}</strong> — <em>{{ rp.role }}</em>
+				<div style="margin-top:0.5rem; display:flex; gap:0.5rem; align-items:center;">
+					<button type="button" (click)="startEdit(rp)" style="padding:0.3rem 0.8rem;">Edit</button>
+					<button type="button" (click)="delete(rp.id)" style="padding:0.3rem 0.8rem; background:#ff6b6b; color:white;">Delete</button>
+				</div>
+			</div>
+
+			<div *ngIf="editingId === rp.id" class="edit-mode">
+				<div>
+					<label>Name</label>
+					<input [(ngModel)]="editName" name="edit-name" />
+				</div>
+				<div>
+					<label>Role</label>
+					<input [(ngModel)]="editRole" name="edit-role" />
+				</div>
+				<div style="margin-top:0.5rem; display:flex; gap:0.5rem;">
+					<button type="button" (click)="saveEdit()">Save</button>
+					<button type="button" (click)="cancelEdit()" style="background:#ccc;">Cancel</button>
+				</div>
+			</div>
+		</li>
+	</ul>
+</section>

@@ -1,0 +1,59 @@
+<section>
+	<h2>Deliverables</h2>
+
+	<form (ngSubmit)="add()">
+		<div>
+			<label>Title</label>
+			<input [(ngModel)]="newTitle" name="title" required />
+		</div>
+		<div>
+			<label>Description</label>
+			<input [(ngModel)]="newDescription" name="description" />
+		</div>
+		<div>
+			<label>Phase</label>
+			<select [(ngModel)]="newPhase" name="phase">
+				<option *ngFor="let p of phases" [ngValue]="p">{{ p }}</option>
+			</select>
+		</div>
+		<button type="button" (click)="add()">Add Deliverable</button>
+	</form>
+
+	<ul>
+		<li *ngFor="let d of deliverables" [ngClass]="{ editing: editingId === d.id }">
+			<div *ngIf="editingId !== d.id" class="view-mode">
+				<strong>{{ d.title }}</strong> — <em>{{ d.phase }}</em>
+				<div>{{ d.description }}</div>
+				<div style="margin-top:0.5rem; display:flex; gap:0.5rem; align-items:center;">
+					<label style="font-size:0.9rem;">Move to:</label>
+					<select [ngModel]="d.phase" (ngModelChange)="setPhase(d.id, $event)" style="flex:1;">
+						<option *ngFor="let p of phases" [ngValue]="p">{{ p }}</option>
+					</select>
+					<button type="button" (click)="startEdit(d)" style="padding:0.3rem 0.8rem;">Edit</button>
+					<button type="button" (click)="delete(d.id)" style="padding:0.3rem 0.8rem; background:#ff6b6b; color:white;">Delete</button>
+				</div>
+			</div>
+
+			<div *ngIf="editingId === d.id" class="edit-mode">
+				<div>
+					<label>Title</label>
+					<input [(ngModel)]="editTitle" name="edit-title" />
+				</div>
+				<div>
+					<label>Description</label>
+					<input [(ngModel)]="editDescription" name="edit-description" />
+				</div>
+				<div>
+					<label>Phase</label>
+					<select [(ngModel)]="editPhase" name="edit-phase">
+						<option *ngFor="let p of phases" [ngValue]="p">{{ p }}</option>
+					</select>
+				</div>
+				<div style="margin-top:0.5rem; display:flex; gap:0.5rem;">
+					<button type="button" (click)="saveEdit()">Save</button>
+					<button type="button" (click)="cancelEdit()" style="background:#ccc;">Cancel</button>
+				</div>
+			</div>
+		</li>
+	</ul>
+</section>

@@ -1,0 +1,51 @@
+:root{
+	--topbar-bg: #ffffff;
+	--brand-color: #2b6cb0;
+	--card-bg: #fff;
+	--card-border: #e6e6e6;
+}
+
+.app-topbar{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	padding:12px 20px;
+	background:var(--topbar-bg);
+	border-bottom:1px solid var(--card-border);
+	gap:12px;
+}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.menu-btn{background:transparent;border:1px solid #ddd;padding:6px 8px;border-radius:6px}
+.brand{height:40px}
+.topbar-center{display:flex;align-items:center;gap:12px;flex:1;justify-content:center}
+.quick-ticket{background:#16a34a;color:#fff;border:0;padding:8px 12px;border-radius:6px}
+.msg-badge{background:#ef4444;color:#fff;padding:6px 8px;border-radius:6px}
+.search{padding:8px 10px;border-radius:6px;border:1px solid var(--card-border);width:260px}
+.company-select{font-size:0.95rem;color:#333}
+.topbar-right{display:flex;align-items:center;gap:12px}
+
+.main{padding:24px}
+.modules{max-width:1100px;margin:32px auto}
+.modules h2{margin-bottom:12px}
+.module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.module-card{display:block;padding:18px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;text-decoration:none;color:#222;box-shadow:0 1px 2px rgba(16,24,40,0.03);}
+.module-card.disabled{opacity:0.45}
+.module-actions{display:flex;gap:16px;margin-top:18px}
+.module-card.wide{flex:1;min-width:180px;text-align:center}
+
+@media (max-width:900px){
+	.module-grid{grid-template-columns:repeat(2,1fr)}
+	.search{width:140px}
+}
+
+/* Sidebar styles */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:40}
+.app-sidebar{position:fixed;left:0;top:0;height:100vh;width:280px;background:#fff;border-right:1px solid var(--card-border);box-shadow:2px 0 20px rgba(2,6,23,0.08);padding:12px 14px;z-index:50;display:flex;flex-direction:column}
+.sidebar-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #f1f1f1}
+.sidebar-header h3{font-size:1rem;margin:0}
+.sidebar-nav{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sidebar-nav a{padding:10px;border-radius:6px;color:#444;text-decoration:none;display:block}
+.sidebar-nav a:hover{background:#f7f7fb}
+.sidebar-nav a.disabled{opacity:0.45;pointer-events:none}
+.close{background:transparent;border:0;font-size:1.1rem}
+
